@@ -27,7 +27,6 @@ class ArgumentParser:
 
 async def copy_file(
     item: Path,
-    source_folder: Path,
     output_folder: Path,
 ) -> None:
     """
@@ -75,8 +74,7 @@ async def read_folder(source_folder: Path, output_folder: Path) -> None:
     if not await validate_folders(source_folder, output_folder):
         return
     files = await collect_files(source_folder)
-    for file in files:
-        await copy_file(file, source_folder, output_folder)
+    await asyncio.gather(*[copy_file(file, output_folder) for file in files])
 
 
 async def main() -> None:
